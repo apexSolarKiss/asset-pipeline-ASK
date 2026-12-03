@@ -1,7 +1,9 @@
 /* diagrams-static-H-engine.js
    Shared diagram engine for ASK-family system / architecture diagrams
    (architecture trees, topology maps, source-of-truth maps, and similar).
-   Layout is horizontal, top-aligned cascade. Pan + zoom on the canvas.
+   Layout is horizontal, top-aligned cascade, or, opted into by a `layout`
+   record on the root, a vertical stack (see STACK below). Pan + zoom on the
+   canvas.
 
    Usage from page:
      window.DIAGRAMS.render(TREE);
@@ -144,7 +146,166 @@
     return e;
   }
 
+  /* ---------- STACK // the opt-in vertical stack ----------
+     A root and ONE depth of sibling children, drawn as a single readable column:
+     the root box spans the stack, the children sit beneath it (root: 'above') or
+     above it (root: 'below'), indented on the bracket's side, and one bracket
+     joins the root to every child. It is selected ONLY by a `layout` record on
+     the root:
+
+       { kind: 'root', label, note?,
+         layout: { form: 'stack', root: 'above' | 'below', bracket?: 'left' | 'right', width? },
+         children: [ { label, note?, status? }, ... ] }
+
+     `bracket` is the side the bracket runs down, chosen independently of `root`.
+     On the left, the default when it is omitted, the children are indented from
+     the left and each joins the bracket at its left edge. On the right the
+     geometry is mirrored: the children sit flush with the root box's left edge,
+     the gutter is on the right, and each joins the bracket at its right edge.
+     Only box and connector positions mirror. Text stays left-aligned, and the
+     children keep the source's order and the same wrapping on either side. The
+     side is the source's choice; it is never inferred from box sizes, which move
+     with wording and width.
+
+     `width` is the drawing's whole width in px, pads included. When it is given,
+     each label and note wraps at the narrower of its role cap and the room its
+     box leaves, through the helper's `maxWidth`, so a narrow figure keeps its type
+     size instead of shrinking a wide drawing until the text is miniature. Without
+     it the stack takes its natural width at the ordinary role caps. A tree whose
+     root has no `layout` key takes the cascade below, unchanged — this block adds
+     a path, it does not touch that one, and it reads `layout` on the root only.
+
+     The bracket is STRUCTURAL: one root, these children. It draws no arrowhead and
+     claims no order, cause, time or rank among the children, on either side;
+     their sequence is the source's. Boxes, labels, notes, statuses and edge
+     classes are the cascade's own, so fill, outline and text hierarchy come from
+     diagrams.css unchanged in both themes.
+
+     The layout record FAILS CLOSED: an unknown key, an unknown form,
+     orientation or bracket side, a width out of range, a missing child, a
+     grandchild, a section, a group or a tag throws a named error rather than
+     drawing something nobody asked for. */
+  const STACK_PAD = 16;          // page pad on all four sides
+  const STACK_SPINE_X = 18;      // the bracket's spine, inside the root box's edge on the bracket's side
+  const STACK_INDENT = 36;       // the children's gutter on the bracket's side, from the root box's edge there
+  const STACK_MIN_WIDTH = 240;   // at 240 a child's text gets 144px: 240 - 2x16 pad - 36 indent - 2x14 box pad
+  const STACK_MAX_WIDTH = 1600;
+  const STACK_KEYS = ['form', 'root', 'bracket', 'width'];
+
+  function stackSpec(TREE) {
+    if (!TREE || TREE.layout === undefined) return null;
+    const fail = (why) => { throw new Error('diagram-static-H stack layout: ' + why + '.'); };
+    const L = TREE.layout;
+    if (!L || typeof L !== 'object' || Array.isArray(L)) fail('`layout` must be an object');
+    for (const k of Object.keys(L)) {
+      if (STACK_KEYS.indexOf(k) === -1) fail('unknown key "' + k + '" (allowed: ' + STACK_KEYS.join(', ') + ')');
+    }
+    if (L.form !== 'stack') fail('`form` must be "stack"');
+    if (L.root !== 'above' && L.root !== 'below') fail('`root` must be "above" or "below"');
+    if (L.bracket !== undefined && L.bracket !== 'left' && L.bracket !== 'right') {
+      fail('`bracket` must be "left" or "right"');
+    }
+    if (L.width !== undefined && !(typeof L.width === 'number' && isFinite(L.width)
+        && L.width >= STACK_MIN_WIDTH && L.width <= STACK_MAX_WIDTH)) {
+      fail('`width` must be a number from ' + STACK_MIN_WIDTH + ' to ' + STACK_MAX_WIDTH);
+    }
+    if ((TREE.kind || 'node') !== 'root') fail('`layout` belongs on the `kind: \'root\'` record');
+    const isLabel = (s) => typeof s === 'string' && s.length > 0;
+    if (!isLabel(TREE.label)) fail('the root needs a label');
+    if (TREE.tag !== undefined) fail('`tag` is not drawn in a stack');
+    if (!Array.isArray(TREE.children) || TREE.children.length === 0) fail('a stack needs at least one child');
+    /* An indexed loop, not forEach: forEach skips a hole in a sparse array, so an
+       accidental `[a, , b]` would pass here and fail later, mid-draw, unnamed. */
+    for (let i = 0; i < TREE.children.length; i++) {
+      const c = TREE.children[i];
+      const at = 'child ' + (i + 1);
+      if (!c || typeof c !== 'object' || Array.isArray(c)) fail(at + ' is not a record');
+      if ((c.kind || 'node') !== 'node') fail(at + ' has kind "' + c.kind + '"; a stack child is an ordinary node');
+      if (!isLabel(c.label)) fail(at + ' needs a label');
+      if (c.tag !== undefined) fail(at + ': `tag` is not drawn in a stack');
+      if (c.layout !== undefined) fail(at + ': `layout` belongs on the root only');
+      if (c.children !== undefined && !(Array.isArray(c.children) && c.children.length === 0)) {
+        fail(at + ' has children; a stack is one depth');
+      }
+    }
+    return { root: L.root, bracket: L.bracket === undefined ? 'left' : L.bracket, width: L.width };
+  }
+
+  function layoutStack(TREE, spec) {
+    const items = [TREE].concat(TREE.children);
+    const right = spec.bracket === 'right';
+    /* Each string's cap is the room its own box leaves. A fixed width sets it
+       through maxWidth; a natural stack lets the role cap alone decide. */
+    const boxW = spec.width === undefined ? null : spec.width - STACK_PAD * 2;
+    const roomFor = (node) => {
+      if (boxW === null) return undefined;
+      return node === TREE ? boxW - ROOT_PAD_X * 2 : boxW - STACK_INDENT - BOX_PAD_X * 2;
+    };
+    const lays = items.map((node) => {
+      const room = roomFor(node);
+      const spec1 = (role, text, font, ls) => {
+        const s = { target: TARGET, role, text, font, letterSpacing: ls };
+        if (room !== undefined) s.maxWidth = room;
+        const lay = TL.layoutRole(s);
+        /* A helper older than 2.1.0 ignores maxWidth and would hand back the role
+           cap, overflowing the box. Fail closed on the behavior, not the label. */
+        if (room !== undefined && !(lay.cap <= room)) {
+          throw new Error('diagram-static-H stack layout: diagrams-text-layout.js ignored maxWidth.'
+            + ' Re-vendor it (2.1.0 or later) from patterns/_diagram-shared/ with this engine.');
+        }
+        return lay;
+      };
+      return {
+        label: spec1(TL.roleFor(TARGET, node), node.label, fontFor(node), 0),
+        note: TL.rendersNote(TARGET, node) ? spec1('note', node.note, FONT_NOTE, LS_NOTE) : null,
+        tag: null,
+      };
+    });
+    const contentW = (lay) => Math.max(lay.label.width, lay.note ? lay.note.width : 0);
+    const W = boxW !== null ? boxW : Math.max.apply(null, items.map((node, i) => (node === TREE
+      ? contentW(lays[i]) + ROOT_PAD_X * 2
+      : STACK_INDENT + contentW(lays[i]) + BOX_PAD_X * 2)));
+
+    const nodes = items.map((node, i) => {
+      const kind = node === TREE ? 'root' : 'node';
+      const hasNote = TL.hasRenderedSecondary(TARGET, node);
+      const lay = lays[i];
+      const baseH = kind === 'root' ? ROOT_BOX_H : (hasNote ? BOX_H_NOTE : BOX_H);
+      const boxH = baseH + lay.label.addedHeight + (lay.note ? lay.note.addedHeight : 0);
+      return {
+        ...node, kind, status: node.status || 'earned', hasNote, lay,
+        x: STACK_PAD + (kind === 'root' || right ? 0 : STACK_INDENT),
+        boxW: kind === 'root' ? W : W - STACK_INDENT,
+        boxH, baseH, y: 0, centerY: 0,
+      };
+    });
+    const root = nodes[0];
+    const kids = nodes.slice(1);
+    const order = spec.root === 'above' ? [root].concat(kids) : kids.concat([root]);
+    let y = STACK_PAD;
+    order.forEach((n, i) => {
+      if (i > 0) y += (n === root || order[i - 1] === root) ? GAP_BETWEEN : GAP_WITHIN;
+      n.y = y;
+      n.centerY = y + n.boxH / 2;
+      y += n.boxH;
+    });
+
+    /* The spine runs STACK_SPINE_X inside the root box's edge on the bracket's
+       side. It starts at the root's edge that faces the children, and each child
+       joins it at its own edge on that side. */
+    const spineX = right ? root.x + root.boxW - STACK_SPINE_X : root.x + STACK_SPINE_X;
+    const spineFrom = spec.root === 'above' ? root.y + root.boxH : root.y;
+    const edges = kids.map((c, i) => ({
+      from: 0, to: i + 1,
+      d: `M ${spineX} ${spineFrom} L ${spineX} ${c.centerY} L ${right ? c.x + c.boxW : c.x} ${c.centerY}`,
+    }));
+    return { nodes, edges, width: W + STACK_PAD * 2, height: y + STACK_PAD };
+  }
+
   function render(TREE) {
+    const stack = stackSpec(TREE);
+    if (stack) return draw(layoutStack(TREE, stack));
+
     /* ---------- pre-measure per-depth widths ---------- */
     const colMaxW = {};
     const LAY = new Map();          // source node -> resolved line layouts
@@ -439,7 +600,14 @@
          including an unusual one — survives instead of being normalized. */
       height = legacyHeight + Math.max(0, finalBottom - legacyBottom);
     }
+    return draw({ nodes, edges, width, height });
+  }
 
+  /* Drawing and pan/zoom, shared by the cascade and the stack. Both layouts hand
+     over the same node and edge records; an edge that carries its own path `d`
+     (the stack's bracket) is drawn as given, and every other edge takes the
+     cascade's elbow, exactly as before. */
+  function draw({ nodes, edges, width, height }) {
     /* ---------- render ---------- */
     const svg = document.getElementById('svg');
     svg.setAttribute('width', width);
@@ -463,7 +631,7 @@
                 : c.status === 'legacy' ? 'edge legacy'
                 : 'edge';
       edgeLayer.appendChild(el('path', {
-        d: `M ${pX} ${pY} L ${midX} ${pY} L ${midX} ${cY} L ${cX} ${cY}`,
+        d: e.d || `M ${pX} ${pY} L ${midX} ${pY} L ${midX} ${cY} L ${cX} ${cY}`,
         class: cls,
       }));
     }
@@ -756,6 +924,7 @@
      engine measures with are loaded explicitly, then render proceeds — with a
      safe fallback if the Font Loading API is unavailable. */
   function renderWhenFontsReady(TREE) {
+    stackSpec(TREE);   // a malformed stack layout throws HERE, at the page's call, not inside a font promise
     const fonts = (typeof document !== 'undefined') && document.fonts;
     if (!fonts || typeof fonts.load !== 'function') { render(TREE); return; }
     const needed = [

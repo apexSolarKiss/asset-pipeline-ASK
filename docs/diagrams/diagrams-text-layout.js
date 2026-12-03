@@ -39,7 +39,8 @@
 
    WHAT THIS OWNS
      line breaking   delimiter matching, longest-first, and force-break
-     measurement     wrapped width and height for a given role cap
+     measurement     wrapped width and height for a given role cap, or for a
+                     narrower maxWidth an engine passes (2.1.0)
      role metrics    per-role cap, line height, and the has-note predicate
      tspan emission  the emitted text structure for a wrapped label or note
 
@@ -72,7 +73,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2.0.0';
+  var VERSION = '2.1.0';
 
   var TARGETS = ['diagram-static-H', 'diagram-static-V', 'diagram-static-SEQ'];
   var EXCLUDED = ['diagram-static-FLOW', 'diagram-interactive-spine'];
@@ -316,9 +317,17 @@
 
   /* The one call an engine makes per string.
 
-       spec = { target, role, text, font, letterSpacing }
+       spec = { target, role, text, font, letterSpacing, maxWidth? }
 
      Returns { lines, segments, count, width, addedHeight, lineHeight, cap, wrapped }.
+
+     maxWidth (2.1.0) is OPTIONAL and can only NARROW: the cap used is the lower
+     of the role cap and maxWidth, and `cap` reports the one actually used. An
+     engine passes it when the room a box leaves is smaller than the role cap —
+     the H stack sizes each box to a chosen drawing width. Omitted, the call is
+     exactly the 2.0.0 call: the role cap alone decides, so no existing layout
+     moves. A maxWidth that is not a positive finite number throws rather than
+     falling back to the role cap, because a silent fallback is an overflow.
 
      addedHeight is the height beyond a SINGLE line, not the total: an engine
      already knows what one line costs inside its own box model, and returning a
@@ -335,7 +344,15 @@
   function layoutRole(spec) {
     var m = metricsFor(spec.target, spec.role);
     var ls = spec.letterSpacing || 0;
-    var r = breakLines(spec.text, spec.font, ls, m.cap);
+    var cap = m.cap;
+    if (spec.maxWidth !== undefined) {
+      if (typeof spec.maxWidth !== 'number' || !isFinite(spec.maxWidth) || spec.maxWidth <= 0) {
+        throw new Error('diagrams-text-layout: maxWidth must be a positive finite number (got '
+          + String(spec.maxWidth) + ')');
+      }
+      cap = Math.min(cap, spec.maxWidth);
+    }
+    var r = breakLines(spec.text, spec.font, ls, cap);
     var count = r.lines.length;
     return {
       lines: r.lines,
@@ -344,7 +361,7 @@
       width: r.width,
       addedHeight: count > 1 ? (count - 1) * m.lineHeight : 0,
       lineHeight: m.lineHeight,
-      cap: m.cap,
+      cap: cap,
       wrapped: count > 1
     };
   }
