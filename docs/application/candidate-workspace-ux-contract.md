@@ -1,6 +1,6 @@
 # Candidate Workspace UX Contract
 
-**Release:** r1
+**Release:** r2
 
 ## Posture
 
@@ -14,7 +14,7 @@ The application-layer contract for an operational candidate workspace: an interf
 - **Numbering implementation:** [`tools/candidate-numbering/`](../../tools/candidate-numbering/README.md), its script, tests, installation and recovery.
 - **This document:** the views, the requirements, the variants, the Airtable binding, and how installations take a release.
 
-The reference demonstration base shows the experience working; this document records the rule. The bases demonstrate the contract; they do not own it.
+This document defines the core candidate workflow shown in the reference demonstration base. Installations can also offer the revision flow described below and record how they verified it.
 
 ## Views
 
@@ -27,6 +27,8 @@ Each view is a responsibility, not a required page: an installation may combine 
 | Candidates | Attempts across shots, each with its shot visible and filterable | Open a candidate | No candidates yet | Candidate | candidate generation |
 | Candidate | The image, its plain status, its kept inputs and its decision state | Accept for this use; or Preferred, with feedback | No image yet, in a plain status; a refused review action explained on the candidate | its shot | candidate, curation seam |
 | Accepted images (formal acceptance only) | What was accepted, for which use, by whom, when, and against which standard | None | No accepted image yet | the candidate | governed asset, decision record |
+
+Where revisions are offered, the Candidate view includes **Request an edit** and a link to each revision. A linked detail page can show the request, result and feedback.
 
 An installation's record names the page that carries each view, and where its records, editable fields, actions or empty states differ from this table. The reference demonstration supplies the visual realization. There is no pixel specification and no screenshot archive.
 
@@ -88,6 +90,13 @@ Each requirement has a stable ID for installation records.
 - What made a candidate (its kept inputs and standard) and every decision record (who, when, for which use, against which standard) are shown read-only and never rewritten for display.
 - Where a current display identity differs from a recorded one, the interface shows the current identity through the preserved relationship and keeps the recorded value in details.
 
+*When a workspace offers revisions, UX-07 also applies to each revision.*
+
+- Start a new request from the original candidate image or an identified earlier revision. Keep the exact starting image, requested change, elements to preserve and scope. State whether the direction applies to this image, particular views or a defined set. A later edit gets a new revision. Earlier requests, images, feedback and shot-local candidate numbers keep their identities.
+- For a different camera view, identify the target photograph and the reference version separately. Record which features the reference supplies. If the result answers a planned shot, link it explicitly to that target shot. A study can remain available for review before it has a target shot.
+- Show the kept request, the delivered version and a comparison that lets the reviewer judge the change. For a new camera view, show both the target photograph and the reference. Feedback belongs to the displayed revision. The operator checks the returned result against the request before marking it ready for review.
+- A preference identifies the version chosen. Formal acceptance identifies the version, use and governing standard. Earlier decisions retain the scope and version they name. Automated selection, shot coverage and set assembly use the result’s target shot and the applicable decision. An exploratory revision without a target shot has no effect on coverage.
+
 **UX-08 // Verified publication; no incidental changes.**
 - Every change is checked on the published page people use, not only in the editor.
 - Interface work changes no sharing, invitation, collaborator, spending allowance or creative decision as a side effect.
@@ -117,6 +126,7 @@ How the requirements are built in Airtable. Current connector capability is in [
 
 - A numeric rank formula on the candidate, chosen first, is the gallery's first sort key. The record number, newest first, is its second: it follows creation order and has no ties.
 - A shot's coverage is computed from its decision records, counting only complete, non-test records of non-test candidates, and comparing each record's kept standard with the shot's current standard.
+- For a revision, resolve coverage through its target shot and version-specific decision. Candidate-level decisions continue to identify the original candidate image.
 - The shot summary is a formula over that coverage. The shots gallery colours a covered shot by the same condition as candidates.
 
 ### Numbering (UX-05)
@@ -137,6 +147,10 @@ How the requirements are built in Airtable. Current connector capability is in [
 - The base-wide record number is named "Record no." and shown in candidate details.
 - A link to a candidate shows its record number, the primary field. Where such a link is displayed, its label says it is a record number, so it is not read as the shot-local number.
 
+**Optional revision flow.** A linked Revisions table can serve either decision variant. The request form keeps the originating candidate and any starting revision. Bind the request to the exact image used, including the original attachment when the candidate is the starting point. Keep the target photograph, reference version and target shot in their respective roles. A workspace that uses revisions for automated selection or coverage needs a separate target-shot relationship.
+
+Return the comparison and either the delivered image or a retained reference to that exact file. For a delivery retry on a known revision, check the kept request and sources, then compare each expected file with the retained output. A complete match needs no further upload or generation. Reconcile missing or conflicting files before marking the revision ready. In the reviewer detail, keep the version label, request, source links, status and delivered proof read-only. Make revision feedback editable.
+
 ### Publishing (UX-08)
 
 - Element settings, such as sorts, colour conditions and card fields, are editor work. Publishing promotes every page's draft in the interface, including edits made outside the current session.
@@ -155,6 +169,8 @@ How the requirements are built in Airtable. Current connector capability is in [
 
 - A release is this document, its Airtable binding included, and the shared source it names, at one repository commit. The label at the top of this document is an alias for that commit, not a separate version scheme.
 - A pull request that changes a rule here or the shared source changes the label, even when only the source changed. It says what changed, which variants and components it affects, what it means for compatibility, and what an installation must do: copy which source, change which settings, or nothing.
+
+The r2 revision flow is optional for both variants. Installations using the core candidate workflow can retain their current pages, decision records and numbering script. An installation adopting revisions records its bindings and checks the published request, return and feedback on one exact version. Before using revised results in shot summaries or a set, check that a selected cross-view revision appears under its target shot in selection and coverage, remains reachable from its reference for review, and contributes coverage only through its target-shot link and version-specific decision. Check that an unassigned study leaves coverage unchanged.
 
 ### The installation record
 
