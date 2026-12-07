@@ -31,6 +31,12 @@ This file's claims are scoped to evidence depth, distinct from the project's tar
 
 For routing to specific depth artifacts, see Source-of-Truth Routing below. For full repo navigation, see [docs/index.md](index.md).
 
+### Operator-assisted still-image production
+
+An operator has used the production brief to direct local repairs to selected candidates and to carry a chosen arrangement into one photograph taken from another camera position. For a local repair, the operator combined photographed detail with generated material, used a mask to limit the composite, and checked which pixels changed against the identified working image. For the camera change, the target photograph supplied the viewpoint, architecture and light. A separate reference supplied the arrangement. The new view required judgment about surfaces the reference did not show.
+
+The operator retained the request, source versions, generated material, mask and assembly steps, then returned the finished image with a comparison for review. Replaying a saved assembly on the same machine reproduced the delivered file without another model call. That replay tested the assembly in its original environment. Evidence for package portability is recorded above. The [candidate workspace contract](application/candidate-workspace-ux-contract.md) describes how a workspace can present a revision and keep feedback attached to it.
+
 ## Current Architecture Shape
 
 **Layers.** Eight IA layers carry across the four worked-example modes. The layered IA is a normative hierarchy: each layer carries normative authority over downstream layers; the inheritance / override / combination / conflict behavior between layers is the normative-hierarchy mechanism the architecture implements (depth: [layered-reference-and-discretion-architecture-v1.md](layered-reference-and-discretion-architecture-v1.md)). These eight span two different meanings of "layer" — five **scope / inheritance layers** (where content lives; how it inherits and overrides) and three **runtime / process layers** (stages in the generation-to-governance flow). The eight-layer count is preserved for continuity; the two meanings are labeled below and disambiguated in [layer-disambiguation-note-v1.md](layer-disambiguation-note-v1.md).

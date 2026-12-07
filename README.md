@@ -6,7 +6,7 @@
 
 An open-source information architecture for commercial visual-asset workflows: it turns brand style guides, creative rules, and workflow constraints into machine-usable normative structure for AI-native visual asset production.
 
-This is not a better image-generation interface. It is a structured definition layer for making visual-production intent, constraints, references, outputs, and governance machine-usable.
+A promising candidate can become the starting image for an edit. An operator can direct an agent to preserve the parts that already meet the brief, change a specific detail and return a revision for review. A reference can also guide a new view of the same subject. The brief says which features should carry over.
 
 Image models provide image-making capacity; this repo structures the production ask that directs it: what image is needed and why, what must remain true, which references govern which parts, what may vary, who may select, and who may accept the result. The aim is to carry creative intent through production, so acceptance rests on the governing brief rather than the persuasiveness of whatever was generated.
 
@@ -30,7 +30,7 @@ Product and SKU data integration is expected, but it is not the wedge. The wedge
 
 ## What layer it operates at
 
-The repo is building a durable definition layer above changing tools and models, not a generation interface or runtime orchestration layer. It articulates a layered information architecture across brand-system, category, mode-specific, packet, slot, candidate-generation, curation-seam, and governed-asset layers, and pressures that architecture against four worked-example workflow modes at uneven evidence depth:
+The durable layer is the production definition. It governs both generating a candidate and editing one with the tools suited to the job. The repo articulates a layered information architecture across brand-system, category, mode-specific, packet, slot, candidate-generation, curation-seam, and governed-asset layers, and pressures that architecture against four worked-example workflow modes at uneven evidence depth:
 
 - SKU-driven product imagery — operationally grounded at full-flow depth
 - collection / merchandising — operationally grounded at full-flow depth
@@ -39,9 +39,9 @@ The repo is building a durable definition layer above changing tools and models,
 
 Still-image first; video extension is downstream of the layered model stabilizing.
 
-The 2c marketing hero now demonstrates the full bounded-generativity topology end to end inside the system: the definition layer drives generation, candidates accumulate, a human curator selects one, the selected candidate is captured into a governed asset with no external import, and the output slot is accepted. Across the other worked modes, the same definition-layer structure is pressured at uneven evidence depth. Airtable is the worked substrate that demonstrates this — one substrate, not the deliverable. The deliverable is the portable definition layer above it, designed to be substrate-independent.
+The 2c marketing hero now demonstrates the full bounded-generativity topology end to end inside the system: the definition layer drives generation, candidates accumulate, a human curator selects one, the selected candidate is captured into a governed asset with no external import, and the output slot is accepted. Across the other worked modes, the same definition-layer structure is pressured at uneven evidence depth. Airtable is the worked substrate that demonstrates this — one substrate, not the deliverable. The reusable deliverable illustrated by this demo is the portable asset-definition package.
 
-**Target vs earned.** "Machine-usable" and "substrate-independent" name the *target*, not present-tense generality. Earned to date: one package re-expressed outside Airtable and recovered from a file-bundle second substrate; one bounded, model-mediated package-instantiation planning consumer calibrated on one known-achievable filesystem target; and that same package concretely instantiated in a materially different relational target (PostgreSQL), with its tested semantics preserved and recoverable and no target incompatibility established. Not yet earned: operational cross-substrate execution, a repeatable package consumer, a reusable consuming grammar, a general converter, a validator, or a runtime — the relational run exercised target diversity, not consumer repetition. "Machine-usable" here means model/advisor consumption of the definition layer to generate fit-for-purpose artifacts — not a validator or runtime orchestrator.
+**Package portability and machine use.** "Machine-usable" and "substrate-independent" name the *target*, not present-tense generality. Earned to date: one package re-expressed outside Airtable and recovered from a file-bundle second substrate; one bounded, model-mediated package-instantiation planning consumer calibrated on one known-achievable filesystem target; and that same package concretely instantiated in a materially different relational target (PostgreSQL), with its tested semantics preserved and recoverable and no target incompatibility established. Not yet earned: operational cross-substrate execution, a repeatable package consumer, a reusable consuming grammar, a general converter, a validator, or a runtime — the relational run exercised target diversity, not consumer repetition. "Machine-usable" here means model/advisor consumption of the definition layer to generate fit-for-purpose artifacts — not a validator or runtime orchestrator.
 
 ## What to read next
 
