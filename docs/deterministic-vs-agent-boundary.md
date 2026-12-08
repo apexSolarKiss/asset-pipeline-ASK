@@ -1,18 +1,14 @@
 # Deterministic Vs Agent Boundary
 
-Deterministic behavior remains the default where rules can be made explicit, and agent-assisted behavior remains an exception where behavior cannot yet be reduced cleanly.
+Choose how to carry out each operation within the production brief. An operator-directed agent can adapt the sequence and use repeatable tools for individual steps.
 
 ## Deterministic Default
 
-Deterministic behavior is preferred wherever pipeline rules, checks, or transformations can be made explicit and verified repo-locally.
+Prefer explicit, testable rules for operations that can be specified reliably. For example, given a saved starting image, replacement material and mask, assembly code controls where pixels are taken from each source. A pixel comparison can check the protected area against the stated working image.
 
-## Agent-Assisted Exception
+## Operator-directed adaptation
 
-Agent-assisted behavior is acceptable only where the behavior cannot yet be cleanly reduced to stable deterministic logic, and should not be treated as the baseline design assumption.
-
-## What This Repo May Eventually Clarify
-
-This repo may later sharpen this boundary as actual pipeline requirements reveal which behaviors are reducible to deterministic logic and which are not.
+An operator may direct an agent to interpret a request, choose sources, inspect an intermediate result and refine the method within the authority granted by the brief. A model can propose missing material. The agent can then adjust the mask and reuse the saved proposal through several composites. Generating a fresh proposal is a separate operation. The [worked production example](architecture.md#operator-assisted-still-image-production) illustrates these choices.
 
 ## What Remains Out Of Scope
 
@@ -24,4 +20,4 @@ This repo may later sharpen this boundary as actual pipeline requirements reveal
 
 ## Working Rule
 
-The repo should keep deterministic behavior as the default and allow agent-assisted behavior only as a bounded exception until real pipeline requirements justify a sharper model.
+As an operation recurs and its inputs, result and checks become clear, capture it in a reusable tool. The operator can change the method within the brief. Revising the creative direction or accepting an image requires the decision-maker authorized for that purpose.
