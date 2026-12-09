@@ -30,7 +30,7 @@ Screenshots and generated images are not committed evidence unless a future evid
 - [docs/pipeline-io.md](pipeline-io.md): working input / output categories
 - [docs/pipeline-sequencing-boundary.md](pipeline-sequencing-boundary.md): sequencing boundary without implying runtime orchestration
 - [docs/pipeline-verification.md](pipeline-verification.md): verification stance across ingest, transformation, output validation, and release boundary
-- [docs/deterministic-vs-agent-boundary.md](deterministic-vs-agent-boundary.md): deterministic operations and how an operator-directed agent can adapt the production method
+- [docs/deterministic-vs-agent-boundary.md](deterministic-vs-agent-boundary.md): deterministic operations, delegated production judgment and the working vocabulary for agent-assisted production and finishing; how method choices stay within the governing brief and distinct from final selection or acceptance
 
 ## Architectural Pass Series
 
