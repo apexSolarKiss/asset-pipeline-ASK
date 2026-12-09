@@ -41,7 +41,7 @@ For a change of camera angle, the target photograph supplied the viewpoint, room
 
 The review workspace held the instructions, versions, comparisons and feedback. The operator ran the image tools separately and retained the inputs, returned model material, mask and assembly code for the repair. Replaying that saved assembly on the same machine reproduced both the finished image and its comparison byte for byte. A fresh call to the model would be a new generation. Each finished view went back for its own review. The reviewer decides whether to accept that version for its intended use.
 
-See the [deterministic and agent-assisted operations note](deterministic-vs-agent-boundary.md) for how an operator can adapt the method within the brief. The [candidate workspace contract](application/candidate-workspace-ux-contract.md) describes revision feedback, version-specific decisions and how the result’s target shot relates to the reference used to make it.
+**Agent-assisted production** names the broader work; **agent-assisted finishing** names work that develops an existing image into a revised version. The [deterministic and agent-assisted operations note](deterministic-vs-agent-boundary.md) distinguishes repeatable execution from delegated production judgment and gives the working vocabulary. The [candidate workspace contract](application/candidate-workspace-ux-contract.md) describes revision feedback, version-specific decisions and how the result’s target shot relates to the reference used to make it.
 
 ## Current Architecture Shape
 
