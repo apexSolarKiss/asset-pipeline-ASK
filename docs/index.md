@@ -283,120 +283,96 @@ These docs cover live-run invocation evidence and boundaries.
 
 ## SKU-Driven Furniture v1 // Multi-Output And Output-Slot Chain
 
-This is the most important current active chain for output-side evidence.
+Milestone 7 closed this prototype sweep. The image judgments below come from direct visual evidence. For current direction see **Redirection Arc → Current Plateau** below. Milestone 16 set a **threshold pause**. Another target or consumer run requires a newly stated uncertainty and fresh ASK direction. This index authorizes no new work, including generation, Airtable changes or schema changes.
 
-Note on "Gate" terminology: two unrelated local gate systems appear in this cluster's artifacts.
+**Two gate sequences.** The packet generation plan runs from Gate 1 to **Gate 6**, the post-execution stop. Further generation or a field-agent change requires a separate plan. The later visual-reference plan starts with a URL lookup (**Gate 1**). A failed or insufficient result can warrant a separate image-bearing attachment probe (**Gate 2**). If the picker omits the lookup, pause and reassess. Each action requires separate authorization. Gate 1 never authorizes Gate 2.
 
-- **Gate 6** refers to the earlier multi-output-slot generation execution gate sequence: Gates 1-6 of a single execution plan, where Gate 6 is the post-execution boundary.
-- **Gate 2** refers to the later visual-reference input schema mutation gate sequence: Gate 1 is the URL probe, and Gate 2 is the image-bearing attachment probe.
+**Early generation and capture**
 
-These should not be conflated.
+- [Fresh multi-output run plan](fresh-run-multi-output-check-plan-sku-driven-furniture-v1.md)
+- [Fresh multi-output findings](fresh-run-multi-output-check-findings-sku-driven-furniture-v1.md)
+- [Multi-output capture options](multi-output-generation-capture-options-note-sku-driven-furniture-v1.md)
+- [Initial decision to hold capture implementation](multi-output-generation-capture-decision-note-sku-driven-furniture-v1.md)
+- [Capture schema fit](multi-output-generation-capture-schema-fit-note-sku-driven-furniture-v1.md)
 
-Fresh-run predecessor evidence:
+**Packets and expected slots**
 
-- [docs/fresh-run-multi-output-check-plan-sku-driven-furniture-v1.md](fresh-run-multi-output-check-plan-sku-driven-furniture-v1.md): fresh-run multi-output check plan
-- [docs/fresh-run-multi-output-check-findings-sku-driven-furniture-v1.md](fresh-run-multi-output-check-findings-sku-driven-furniture-v1.md): fresh-run multi-output findings
+- [Packet structure test plan](multi-output-packet-structure-test-plan-sku-driven-furniture-v1.md)
+- [Packet structure findings](multi-output-packet-structure-test-findings-sku-driven-furniture-v1.md)
+- [Slot representation decision](multi-output-slot-representation-structural-decision-note-sku-driven-furniture-v1.md) // Each `output_slots` record represents an expected output obligation.
+- [Output-slot implementation plan](multi-output-slot-representation-implementation-plan-sku-driven-furniture-v1.md)
+- [Output-slot execution record](multi-output-slot-representation-implementation-execution-record-sku-driven-furniture-v1.md)
 
-Early multi-output capture:
+**Gate 6 // Packet-level generation**
 
-- [docs/multi-output-generation-capture-options-note-sku-driven-furniture-v1.md](multi-output-generation-capture-options-note-sku-driven-furniture-v1.md): multi-output generation / capture options
-- [docs/multi-output-generation-capture-decision-note-sku-driven-furniture-v1.md](multi-output-generation-capture-decision-note-sku-driven-furniture-v1.md): hold decision before implementation
-- [docs/multi-output-generation-capture-schema-fit-note-sku-driven-furniture-v1.md](multi-output-generation-capture-schema-fit-note-sku-driven-furniture-v1.md): schema-fit assessment
+- [Gate 6 plan](multi-output-slot-generation-gate-6-plan-sku-driven-furniture-v1.md)
+- [Capture and mapping plan](multi-output-slot-capture-mapping-plan-sku-driven-furniture-v1.md)
+- [Generation execution plan and stop conditions](multi-output-slot-generation-execution-plan-sku-driven-furniture-v1.md)
+- [Gate 6 execution record](multi-output-slot-generation-execution-record-sku-driven-furniture-v1.md)
+- [PKT-SKU-007 mapping findings](multi-output-slot-generation-findings-sku-driven-furniture-v1.md) // Partial capture. Direct visual inspection supported linking PROFILE and DETAIL candidates after packet generation. HERO remained unlinked. Candidate presence alone does not establish slot completion.
 
-Packet / slot representation:
+**Slot-level generation and review**
 
-- [docs/multi-output-packet-structure-test-plan-sku-driven-furniture-v1.md](multi-output-packet-structure-test-plan-sku-driven-furniture-v1.md): packet structure test plan
-- [docs/multi-output-packet-structure-test-findings-sku-driven-furniture-v1.md](multi-output-packet-structure-test-findings-sku-driven-furniture-v1.md): packet structure findings
-- [docs/multi-output-slot-representation-structural-decision-note-sku-driven-furniture-v1.md](multi-output-slot-representation-structural-decision-note-sku-driven-furniture-v1.md): first-class expected output slots chosen as structural direction
-- [docs/multi-output-slot-representation-implementation-plan-sku-driven-furniture-v1.md](multi-output-slot-representation-implementation-plan-sku-driven-furniture-v1.md): output-slot implementation plan
-- [docs/multi-output-slot-representation-implementation-execution-record-sku-driven-furniture-v1.md](multi-output-slot-representation-implementation-execution-record-sku-driven-furniture-v1.md): output-slot implementation execution record
+- [Airtable slot-level schema fit](airtable-slot-level-generation-schema-fit-note-sku-driven-furniture-v1.md) // Generating per slot improved role fidelity.
+- [Promotion boundary](generated-assets-promotion-boundary-structural-decision-note-sku-driven-furniture-v1.md) // B-evidence requires explicit review or capture before creating a `generated_assets` record. Raw generation alone creates none.
+- [Slot status lifecycle](output-slot-status-lifecycle-structural-decision-note-sku-driven-furniture-v1.md) // One flat `slot_status` tracks the obligation through generation and review. Acceptance does not automatically create a record. Asset governance has its own `governed_output_status`.
+- [Asset-family coherence, reuse and derivatives](asset-family-coherence-and-reuse-pressure-note-sku-driven-furniture-v1.md) // For leverage and pickup see [Shot guides, fulfillment and asset applications](shot-guides-fulfillment-and-asset-applications-v1.md). Pickup requires matching depicted facts and authority for the new use. A format crop for the same view and use is a technical rendition. A crop for a different view is a creative derivative. Which approvals carry over remains open.
 
-Gate 6 / packet-level generation:
+**Set coherence and visual anchors**
 
-- [docs/multi-output-slot-generation-gate-6-plan-sku-driven-furniture-v1.md](multi-output-slot-generation-gate-6-plan-sku-driven-furniture-v1.md): Gate 6 plan
-- [docs/multi-output-slot-capture-mapping-plan-sku-driven-furniture-v1.md](multi-output-slot-capture-mapping-plan-sku-driven-furniture-v1.md): capture-mapping plan
-- [docs/multi-output-slot-generation-execution-plan-sku-driven-furniture-v1.md](multi-output-slot-generation-execution-plan-sku-driven-furniture-v1.md): generation execution plan
-- [docs/multi-output-slot-generation-execution-record-sku-driven-furniture-v1.md](multi-output-slot-generation-execution-record-sku-driven-furniture-v1.md): Gate 6 execution record
-- [docs/multi-output-slot-generation-findings-sku-driven-furniture-v1.md](multi-output-slot-generation-findings-sku-driven-furniture-v1.md): Gate 6 findings
+- [HERO retry findings](hero-prompt-invariant-retry-probe-findings-sku-driven-furniture-v1.md) // A better standalone image still failed to cohere with the set. That fired the registered trigger to examine shared constraints.
+- [Packet and family constraint options](packet-family-invariant-constraint-layer-options-note-sku-driven-furniture-v1.md)
+- [Decision to test shared invariants in the prompt](packet-family-invariant-constraint-layer-structural-decision-note-sku-driven-furniture-v1.md)
+- [Shared prompt plan for HERO, PROFILE and DETAIL](precomposed-shared-invariant-prompt-probe-plan-sku-driven-furniture-v1.md)
+- [Shared prompt findings](precomposed-shared-invariant-prompt-probe-findings-sku-driven-furniture-v1.md) // Partial success. Roles held and coherence improved, but the HERO studio plane drifted.
+- [External references and generated anchors](visual-invariant-anchor-refinement-note-sku-driven-furniture-v1.md)
+- [Decision to probe a generated anchor](generated-visual-invariant-anchor-structural-decision-note-sku-driven-furniture-v1.md)
+- [D2 observation plan for a second image input](generated-visual-invariant-anchor-schema-fit-probe-plan-sku-driven-furniture-v1.md)
+- [D2 schema fit](generated-visual-invariant-anchor-schema-fit-findings-sku-driven-furniture-v1.md) // Reference-surface blocked. The existing structure lacked a second image path.
+- [D1 URL schema fit](url-reference-visual-anchor-schema-fit-findings-sku-driven-furniture-v1.md) // Not supported. The picker did not offer the existing reference fields.
 
-Slot-level generation and current decisions:
+**Visual-reference inputs**
 
-- [docs/airtable-slot-level-generation-schema-fit-note-sku-driven-furniture-v1.md](airtable-slot-level-generation-schema-fit-note-sku-driven-furniture-v1.md): slot-level generation schema-fit / prototype finding
-- [docs/generated-assets-promotion-boundary-structural-decision-note-sku-driven-furniture-v1.md](generated-assets-promotion-boundary-structural-decision-note-sku-driven-furniture-v1.md): generated-assets promotion-boundary decision
-- [docs/output-slot-status-lifecycle-structural-decision-note-sku-driven-furniture-v1.md](output-slot-status-lifecycle-structural-decision-note-sku-driven-furniture-v1.md): output-slot status lifecycle decision
-- [docs/asset-family-coherence-and-reuse-pressure-note-sku-driven-furniture-v1.md](asset-family-coherence-and-reuse-pressure-note-sku-driven-furniture-v1.md): asset-family coherence, reuse, derivative, and capture-mechanics pressure; its leverage / pickup question is taken up in [docs/shot-guides-fulfillment-and-asset-applications-v1.md](shot-guides-fulfillment-and-asset-applications-v1.md)
-- [docs/hero-prompt-invariant-retry-probe-findings-sku-driven-furniture-v1.md](hero-prompt-invariant-retry-probe-findings-sku-driven-furniture-v1.md): bounded HERO prompt-invariant retry probe findings // pre-registered reopen trigger fired
-- [docs/packet-family-invariant-constraint-layer-options-note-sku-driven-furniture-v1.md](packet-family-invariant-constraint-layer-options-note-sku-driven-furniture-v1.md): packet / family invariant constraint layer options // no option chosen
-- [docs/packet-family-invariant-constraint-layer-structural-decision-note-sku-driven-furniture-v1.md](packet-family-invariant-constraint-layer-structural-decision-note-sku-driven-furniture-v1.md): packet / family invariant constraint layer next-probe decision
-- [docs/precomposed-shared-invariant-prompt-probe-plan-sku-driven-furniture-v1.md](precomposed-shared-invariant-prompt-probe-plan-sku-driven-furniture-v1.md): pre-composed shared invariant prompt probe plan // exact proposed prompt mutations, no Airtable mutation authorized
-- [docs/precomposed-shared-invariant-prompt-probe-findings-sku-driven-furniture-v1.md](precomposed-shared-invariant-prompt-probe-findings-sku-driven-furniture-v1.md): pre-composed shared invariant prompt probe findings // Partial success
-- [docs/visual-invariant-anchor-refinement-note-sku-driven-furniture-v1.md](visual-invariant-anchor-refinement-note-sku-driven-furniture-v1.md): visual invariant anchor refinement // external reference vs generated invariant anchor
-- [docs/generated-visual-invariant-anchor-structural-decision-note-sku-driven-furniture-v1.md](generated-visual-invariant-anchor-structural-decision-note-sku-driven-furniture-v1.md): generated visual invariant anchor next-probe decision
-- [docs/generated-visual-invariant-anchor-schema-fit-probe-plan-sku-driven-furniture-v1.md](generated-visual-invariant-anchor-schema-fit-probe-plan-sku-driven-furniture-v1.md): D2 schema-fit probe plan // second image input observation only
-- [docs/generated-visual-invariant-anchor-schema-fit-findings-sku-driven-furniture-v1.md](generated-visual-invariant-anchor-schema-fit-findings-sku-driven-furniture-v1.md): D2 schema-fit findings // Reference-surface blocked
-- [docs/url-reference-visual-anchor-schema-fit-findings-sku-driven-furniture-v1.md](url-reference-visual-anchor-schema-fit-findings-sku-driven-furniture-v1.md): D1 URL-reference schema-fit findings // Not supported
-- [docs/multi-image-visual-reference-input-structural-decision-note-sku-driven-furniture-v1.md](multi-image-visual-reference-input-structural-decision-note-sku-driven-furniture-v1.md): multi-image / visual-reference input structural decision // schema mutation planning earned, not authorized
-- [docs/visual-reference-input-schema-mutation-plan-sku-driven-furniture-v1.md](visual-reference-input-schema-mutation-plan-sku-driven-furniture-v1.md): visual-reference input schema mutation plan // staged URL lookup before image-bearing path
-- [docs/url-visual-reference-set-generation-findings-sku-driven-furniture-v1.md](url-visual-reference-set-generation-findings-sku-driven-furniture-v1.md): URL visual-reference set generation findings // Supported
-- [docs/url-visual-reference-recurrence-findings-pkt-sku-009.md](url-visual-reference-recurrence-findings-pkt-sku-009.md): URL visual-reference recurrence findings // PKT-SKU-009 Partial, not Supported
-- [docs/visual-reference-binding-diagnostic-order-structural-decision-note-sku-driven-furniture-v1.md](visual-reference-binding-diagnostic-order-structural-decision-note-sku-driven-furniture-v1.md): visual-reference binding diagnostic-order decision // cheaper diagnostics before Gate 2
-- [docs/reference-image-specificity-c-test-findings-pkt-sku-009.md](reference-image-specificity-c-test-findings-pkt-sku-009.md): reference-image specificity C-test findings // Not supported
-- [docs/field-agent-configuration-b-test-findings-pkt-sku-009.md](field-agent-configuration-b-test-findings-pkt-sku-009.md): field-agent configuration B-test findings // Not supported
-- [docs/gate-2-image-bearing-reference-path-structural-decision-note-sku-driven-furniture-v1.md](gate-2-image-bearing-reference-path-structural-decision-note-sku-driven-furniture-v1.md): Gate 2 image-bearing reference path decision // next test chosen, not executed
-- [docs/gate-2-image-bearing-reference-path-probe-plan-sku-driven-furniture-v1.md](gate-2-image-bearing-reference-path-probe-plan-sku-driven-furniture-v1.md): Gate 2 image-bearing reference path probe plan // schema mutation / probe plan only
-- [docs/gate-2-image-bearing-reference-path-findings-pkt-sku-009.md](gate-2-image-bearing-reference-path-findings-pkt-sku-009.md): Gate 2 image-bearing reference path findings // Supported
-- [docs/capture-governance-next-path-structural-decision-note-sku-driven-furniture-v1.md](capture-governance-next-path-structural-decision-note-sku-driven-furniture-v1.md): capture / governance next-path decision // primary repo chain chosen, no Airtable mutation authorized
-- [docs/capture-mechanics-plan-sku-driven-furniture-v1.md](capture-mechanics-plan-sku-driven-furniture-v1.md): capture-mechanics plan // raw slot output to governed asset identity, no Airtable mutation authorized
-- [docs/capture-mechanics-thin-bridge-findings-pkt-sku-009.md](capture-mechanics-thin-bridge-findings-pkt-sku-009.md): capture-mechanics thin-bridge findings // PKT-SKU-009 Partial with tool-layer blocker
-- [docs/capture-mechanics-pause-and-document-structural-decision-note-sku-driven-furniture-v1.md](capture-mechanics-pause-and-document-structural-decision-note-sku-driven-furniture-v1.md): capture-mechanics pause decision // thin bridge accepted and capture mechanics paused until reopen trigger
-- [docs/curation-event-schema-mutation-sku-driven-furniture-v1.md](curation-event-schema-mutation-sku-driven-furniture-v1.md): curation-event schema mutation // four provenance fields added to `generated_assets`, anchored to the cross-mode v3 finding
-- [docs/curation-event-population-findings-pkt-sku-009.md](curation-event-population-findings-pkt-sku-009.md): curation-event population findings // PKT-SKU-009 HERO row backfilled, source_attachment_id writeback Supported, milestone-5 blocker scope narrowed
-- [docs/curation-event-population-findings-pkt-sku-007.md](curation-event-population-findings-pkt-sku-007.md): curation-event population findings // PKT-SKU-007 Gate 6 rows backfilled, cross-packet enum-readiness analysis recommends capture_reason stay as text
-- [docs/curation-event-agentic-test-findings-pkt-sku-009.md](curation-event-agentic-test-findings-pkt-sku-009.md): curation-event agentic test findings // first agentic-first curation event for PKT-SKU-009 HERO/PROFILE/DETAIL, forward provenance population Supported, agentic delegation pattern articulated
-- [docs/governed-output-promotion-and-curation-pattern-findings-pkt-sku-009.md](governed-output-promotion-and-curation-pattern-findings-pkt-sku-009.md): governed-output promotion and curation_pattern field // three agentic rows promoted, multiple-rows-per-slot semantics resolved by honoring review_artifact_flag, curation_pattern field added
-- [docs/governed-output-promotion-findings-pkt-sku-007.md](governed-output-promotion-findings-pkt-sku-007.md): PKT-SKU-007 promotion // two Gate 6 rows promoted to governed_output, third curation_pattern value surfaced (batch-output-no-curator-selection)
-- [docs/curator-field-and-backfill-sku-driven-furniture-v1.md](curator-field-and-backfill-sku-driven-furniture-v1.md): curator field + backfill // adds curator field on generated_assets, populates four rows, closes the *by whom* axis of curation event provenance
-- [docs/curation-event-vision-based-agentic-test-findings-pkt-sku-009.md](curation-event-vision-based-agentic-test-findings-pkt-sku-009.md): vision-based agentic curation test // reference-grounded family-coherent selection on PKT-SKU-009; REF-002 binding Supported (most recent iteration); converges with metadata-based pick after methodology correction
-- [docs/full-flow-evidence-synthesis-pkt-sku-009.md](full-flow-evidence-synthesis-pkt-sku-009.md): full-flow evidence synthesis // Path C of three; documents the already-executed end-to-end flow on PKT-SKU-009 and the human/agent surface boundary
-- [docs/full-flow-path-a-findings-pkt-sku-009.md](full-flow-path-a-findings-pkt-sku-009.md): full-flow Path A findings // coordinated fresh-generation full-flow on PKT-SKU-009; implementation-vs-conceptual goal distinction for family coherence; fifth curation_pattern value introduced
-- [docs/full-flow-path-b-findings-pkt-sku-010.md](full-flow-path-b-findings-pkt-sku-010.md): full-flow Path B findings // coordinated fresh-generation full-flow on brand-new PKT-SKU-010; adds asset_attachment field; resolves milestone-5 thin-bridge limitation; closes v1 sweep's full-flow item
-- [docs/asset-attachment-backfill-findings-sku-driven-furniture-v1.md](asset-attachment-backfill-findings-sku-driven-furniture-v1.md): asset_attachment backfill // 9 of 11 prior governed-asset rows backfilled (PKT-SKU-009); 2 unrecoverable (PKT-SKU-007 — sources gone); surfaces real architectural cost of the thin-bridge limitation
-- [docs/cross-mode-probe-marketing-message-driven-v1.md](cross-mode-probe-marketing-message-driven-v1.md): cross-mode probe // marketing / message-driven mode v1 — paper-only sketch pressuring SKU-driven schema against a concrete marketing scenario; architecture survives without mutation; three strain points surfaced under concrete pressure but not earned operationally
-- [docs/cross-mode-probe-collection-merchandising-v1.md](cross-mode-probe-collection-merchandising-v1.md): cross-mode probe // collection / merchandising mode v1 — paper-only sketch pressuring SKU-driven schema against a concrete capsule wardrobe edit; slot-input plurality strain is sharpest here across the probe series; not earned operationally
-- [docs/cross-mode-probe-brand-campaign-editorial-v1.md](cross-mode-probe-brand-campaign-editorial-v1.md): cross-mode probe // brand campaign / editorial mode v1 — paper-only sketch pressuring SKU-driven schema against a five-slot heritage campaign; surfaces that `products` becomes peripheral and that Layer 2's composite-anchor representation is the most consistent strain across all three probes; closes the cross-mode application sweep at probe-depth
+- [Multiple-image input decision](multi-image-visual-reference-input-structural-decision-note-sku-driven-furniture-v1.md) // Planning only.
+- [Gate 1 and Gate 2 schema plan](visual-reference-input-schema-mutation-plan-sku-driven-furniture-v1.md)
+- [PKT-SKU-008 URL set findings](url-visual-reference-set-generation-findings-sku-driven-furniture-v1.md) // Supported for set coherence. Later visual comparison attributed the improvement to prompts. The URL did not establish visual binding.
+- [PKT-SKU-009 URL recurrence](url-visual-reference-recurrence-findings-pkt-sku-009.md) // Partial. The retry improved role separation and coherence. Reference fidelity remained weak and product drift persisted.
+- [Diagnostic order](visual-reference-binding-diagnostic-order-structural-decision-note-sku-driven-furniture-v1.md) // Reference specificity and then field-agent weighting preceded Gate 2. Product-truth drift is a separate question.
+- [C-test of reference specificity](reference-image-specificity-c-test-findings-pkt-sku-009.md) // Not supported.
+- [B-test of field-agent configuration](field-agent-configuration-b-test-findings-pkt-sku-009.md) // Instruction hierarchy and model sensitivity both returned Not supported.
+- [Gate 2 decision after URL diagnostics](gate-2-image-bearing-reference-path-structural-decision-note-sku-driven-furniture-v1.md)
+- [Gate 2 attachment probe plan](gate-2-image-bearing-reference-path-probe-plan-sku-driven-furniture-v1.md)
+- [PKT-SKU-009 Gate 2 findings](gate-2-image-bearing-reference-path-findings-pkt-sku-009.md) // Supported. Direct visual comparison after prompt correction showed stronger binding with an attachment lookup. At milestone 5 the three inputs were `slot_prompt`, `packet_reference_image_lookup` and `product_image_lookup_lookup`. The probe authorized no asset creation, linking or `slot_status` changes.
 
-Current state:
+**Capture and curation**
 
-- `output_slots` are first-class expected obligations.
-- Packet-level generation exposed mapping pressure.
-- Slot-level generation improved role fidelity.
-- `generated_assets` promotion boundary has been decided for SKU-driven Furniture v1.
-- Output-slot status lifecycle has been decided for SKU-driven Furniture v1.
-- Asset-family coherence / reuse / derivative pressure is captured but unresolved.
-- Bounded HERO prompt-invariant retry probe completed; standalone quality improved but set-level coherence was not solved; pre-registered reopen trigger fired; structural-options work around shared invariant / variant constraint layering is earned but not yet chosen.
-- Structural-options work around shared invariant / variant constraint layering has moved from options opened to next-probe direction chosen: minimal pre-composed shared invariant prompt probe path; no schema mutation or Airtable mutation is authorized yet.
-- Pre-composed shared invariant prompt probe plan defines exact proposed HERO / PROFILE / DETAIL prompt mutations; no Airtable mutation or generation has occurred.
-- Pre-composed shared invariant prompt probe completed as Partial success: slot roles held and set coherence materially improved, but HERO background / studio-plane drift remained; higher-layer invariant representation is more strongly earned but not yet chosen.
-- Visual-invariant-anchor option space has been refined: external reference anchoring and generated invariant anchoring are now distinguished, but no direction has been chosen.
-- Generated visual invariant anchor has been chosen as the next probe direction only; the next load-bearing question is whether Airtable AI field-agent generation can consume a second image input alongside the product-truth image.
-- D2 schema-fit probe plan defines how to observe whether Airtable AI field-agent generation can consume a second image input; no Airtable mutation, AI field-agent configuration, or generation is authorized.
-- D2 schema-fit observation completed as Reference-surface blocked: current `reference_assets` / `output_slots` shape lacks a second image-bearing path, so D2 cannot be tested without schema mutation.
-- D1 URL-reference schema-fit observation completed as Not supported: Airtable AI field-agent input picker did not offer `workflow_packets.approved_reference_keys` or `reference_assets.asset_uri` as usable inputs.
-- Multi-image / visual-reference input has been judged first-class enough to justify a bounded schema mutation plan; no schema mutation is authorized yet.
-- Visual-reference input schema mutation plan stages the cheapest surfaced URL lookup test before any image-bearing reference path; no schema mutation is authorized yet.
-- URL visual-reference set generation completed as Supported: surfaced URL reference input materially improved HERO / PROFILE / DETAIL set coherence; Gate 2 image-bearing reference path is deferred.
-- PKT-SKU-009 URL visual-reference recurrence completed as Partial, not Supported: explicit input hierarchy improved role separation and set coherence, but visual-reference fidelity remained weak and product-truth drift stayed visible; Gate 2 is more strongly earned as a decision surface, not authorized.
-- Visual-reference binding diagnostic-order decision chooses cheaper diagnostic discrimination before Gate 2: reference-image specificity first, field-agent configuration / input weighting second, Gate 2 only if those do not resolve binding, with product-truth drift held as an orthogonal probe.
-- Reference-image specificity C-test completed as Not supported: a stronger spatial URL reference surfaced correctly but did not materially improve visual-reference binding, making field-agent configuration / input weighting the next diagnostic direction.
-- Field-agent configuration B-test completed as Not supported: instruction-canvas hierarchy and model-sensitivity diagnostics did not make the surfaced URL lookup behave as a binding visual input; Gate 2 and pause are now decision candidates, with product-truth drift still orthogonal.
-- Gate 2 image-bearing reference path was chosen as the next visual-reference binding test after URL-reference diagnostics were exhausted.
-- Gate 2 image-bearing reference path probe plan defined the minimum Airtable structure, gate sequence, stop points, and outcome classes before execution.
-- Gate 2 image-bearing reference path findings landed as Supported for `PKT-SKU-009`: the attachment lookup materially improved visual binding; `generated_assets` creation / linking and `slot_status` mutation remain unresolved and unauthorized.
-- Capture / governance mechanics has been chosen as the next primary repo chain; `generated_assets` capture mechanics from raw slot attachments remain unresolved and no Airtable mutation is authorized.
-- Capture-mechanics planning now defines the proposed raw slot output -> review / capture action -> `generated_assets` record -> `slot_status` relationship bridge; execution still requires separate authorization.
-- PKT-SKU-009 capture-mechanics thin-bridge proof landed as Partial with a specific tool-layer blocker: minimal governed asset identity was created, while raw Airtable attachment URL write to `asset_uri` was blocked by the connector / safety layer.
-- Capture mechanics is now accepted and documented as a thin bridge for SKU-driven Furniture v1, and further capture / governance mechanics work is paused until a concrete reopen trigger fires.
-- SKU-driven Furniture v1 doctrine should not be generalized across all modes without further evidence.
+- [Decision to examine capture and governance](capture-governance-next-path-structural-decision-note-sku-driven-furniture-v1.md)
+- [Plan for capturing raw slot output](capture-mechanics-plan-sku-driven-furniture-v1.md)
+- [PKT-SKU-009 thin-bridge findings](capture-mechanics-thin-bridge-findings-pkt-sku-009.md) // Partial. Packet and slot links worked. The connector blocked raw attachment URL writes to `asset_uri`. Slot status stayed unchanged.
+- [Capture pause and reopen triggers](capture-mechanics-pause-and-document-structural-decision-note-sku-driven-furniture-v1.md) // Milestone 5 accepted a thin bridge. Reopen triggers include a concrete governance or retrieval need, inadequate URL durability, material connector friction across packets or modes, or capture demands the bridge cannot meet. Milestones 6 and 7 left formal reopening to a separate decision.
+- [Curation schema change](curation-event-schema-mutation-sku-driven-furniture-v1.md) // Milestone 6 records four new fields, `capture_reason`, `captured_at`, `source_attachment_id` and `capture_notes`.
+- [PKT-SKU-009 HERO backfill](curation-event-population-findings-pkt-sku-009.md) // Text writeback of the attachment ID was Supported. It preserved provenance without saving the image or fixing the URL write.
+- [PKT-SKU-007 Gate 6 backfill](curation-event-population-findings-pkt-sku-007.md) // Both rows received provenance. The cross-packet check favored keeping `capture_reason` as text.
+- [PKT-SKU-009 agent proposal and human ratification](curation-event-agentic-test-findings-pkt-sku-009.md) // Supported on HERO, PROFILE and DETAIL with provenance on creation.
+- [PKT-SKU-009 promotion](governed-output-promotion-and-curation-pattern-findings-pkt-sku-009.md) // Three rows promoted. `review_artifact_flag` distinguished the earlier HERO review candidate. Added `curation_pattern`.
+- [PKT-SKU-007 promotion](governed-output-promotion-findings-pkt-sku-007.md) // Two Gate 6 rows promoted under `batch-output-no-curator-selection`.
+- [Curator field and backfill](curator-field-and-backfill-sku-driven-furniture-v1.md) // Four rows identified their curators. The two batch outputs had no curator.
+- [PKT-SKU-009 visual curation](curation-event-vision-based-agentic-test-findings-pkt-sku-009.md) // After method correction, direct comparison against the references confirmed REF-002 binding in the latest tested round. Selection matched the metadata-based pick.
+
+**Full flow and asset retention**
+
+- [Path C // PKT-SKU-009 synthesis](full-flow-evidence-synthesis-pkt-sku-009.md) // Existing evidence for coordinated human and agent execution.
+- [Path A // PKT-SKU-009 fresh generation](full-flow-path-a-findings-pkt-sku-009.md) // Cross-round selection added a fifth curation pattern. Coherence applies to the approved set across rounds.
+- [Path B // PKT-SKU-010 fresh generation](full-flow-path-b-findings-pkt-sku-010.md) // Supported. The new `generated_assets.asset_attachment` field accepted copies and bypassed the `asset_uri` blocker. Path B validated the copy on Path A’s HERO row and populated three new rows at creation.
+- [Attachment backfill](asset-attachment-backfill-findings-sku-driven-furniture-v1.md) // Partial. The backfill covered 9 of 11 prior rows, all nine from PKT-SKU-009. At milestone 7, 13 of 15 rows held copies. Two PKT-SKU-007 rows retained text provenance only. Their source attachments were gone from the slots and the images were unrecoverable through this path. Recovery requires a separate decision. New curation events should copy the asset at creation so it survives slot changes.
+
+**Cross-mode limits**
+
+These three milestone 7 probes were paper exercises. The structure held without mutation. Layer 2’s composite fidelity anchor was the recurring strain. The sweep established neither production readiness nor cross-mode generality. Applying SKU decisions to another mode requires separate evidence and authorization.
+
+- [Marketing and message-driven work](cross-mode-probe-marketing-message-driven-v1.md) // Slot inputs, candidate evaluation and family coherence came under pressure.
+- [Collection and merchandising](cross-mode-probe-collection-merchandising-v1.md) // The capsule wardrobe exposed the sharpest case for multiple products per slot.
+- [Brand campaign and editorial work](cross-mode-probe-brand-campaign-editorial-v1.md) // The five-slot campaign made the concept central and `products` peripheral.
 
 ## Templates / Worksheets / Workshops
 
