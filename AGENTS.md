@@ -812,8 +812,10 @@ For work that builds or changes an operational candidate workspace, where people
 
 ## Inbound handoff intake (AP layer)
 
-The generic `-TBI` overlay, ingestion, resolution, and disposition mechanics
-are owned by the shared §Inbound Handoff TBI Marker.
+For the generic `-TBI` overlay, ingestion, resolution and disposition, start at
+§Inbound Handoff TBI Marker in this file. Follow its verification and retrieval
+instructions for the same section in the checkout-local
+`protocol/procedures/handoffs-and-transcripts.md`.
 
 The exact AP intake destination is the current intent-inbox path declared by
 `asset-pipeline-ASK-EXTERNAL/_INDEX-asset-pipeline-ASK.md`. Do not hard-code
